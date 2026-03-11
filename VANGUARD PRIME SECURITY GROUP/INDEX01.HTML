@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VANGUARD PRIME SECURITY GROUP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-anim"></div>
+  <div class="stripe-overlay"></div>
+
+  <div class="wrap">
+    <div class="card" role="main">
+      <div class="left">
+        <div class="brand">
+          <div class="shield" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l7 3v5c0 5-3.8 9.74-7 12-3.2-2.26-7-7-7-12V5l7-3z"/></svg>
+          </div>
+          <div>
+            <h1>VANGUARD PRIME SECURITY GROUP</h1>
+            <p class="lead">Enterprise protection • Physical security • Risk mitigation</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="margin:8px 0 4px;font-size:16px">Secure access</h2>
+          <p class="muted">Use your account to sign in or register a new profile to start managing security operations.</p>
+        </div>
+
+        <div class="small">This interface uses a lively, professional wallpaper and simple controls suitable for a security firm.</div>
+      </div>
+
+      <div class="right" aria-labelledby="auth-heading">
+        <div class="tabs" role="tablist">
+          <div class="tab active" id="tab-login" role="tab" aria-selected="true">Login</div>
+          <div class="tab" id="tab-register" role="tab">Register</div>
+        </div>
+
+        <div id="forms">
+          <form id="login-form" autocomplete="on" class="form-card" aria-labelledby="login-title" aria-describedby="login-desc">
+            <h3 id="login-title" class="form-title">Login to your account</h3>
+            <p id="login-desc" class="form-desc">Enter your company email and password to sign in.</p>
+
+            <div class="input-row">
+              <label for="login-email">Email</label>
+              <input id="login-email" name="email" type="email" placeholder="you@company.com" required>
+            </div>
+
+            <div class="input-row">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" placeholder="••••••••" required>
+              <button type="button" class="btn ghost" id="toggle-login-pw" style="margin-left:8px">Show</button>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+              <label class="muted"><input type="checkbox" id="remember"> Remember me</label>
+              <a class="link" href="#" id="forgot">Forgot?</a>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <button class="btn" type="submit">Sign in</button>
+              <button type="button" class="btn ghost" id="to-register">Create account</button>
+            </div>
+          </form>
+
+          <form id="register-form" style="display:none" autocomplete="on" class="form-card" aria-labelledby="reg-title" aria-describedby="reg-desc">
+            <h3 id="reg-title" class="form-title">Create a new account</h3>
+            <p id="reg-desc" class="form-desc">Register with your company details to manage security operations.</p>
+
+            <div class="input-row">
+              <label for="reg-name">Full name</label>
+              <input id="reg-name" name="name" type="text" placeholder="Jane Doe" required>
+            </div>
+
+            <div class="input-row">
+              <label for="reg-email">Email</label>
+              <input id="reg-email" name="email" type="email" placeholder="you@company.com" required>
+            </div>
+
+            <div class="input-row">
+              <label for="reg-password">Password</label>
+              <input id="reg-password" name="password" type="password" placeholder="Create a password" required>
+            </div>
+
+            <div class="input-row">
+              <label for="reg-password2">Confirm password</label>
+              <input id="reg-password2" name="password2" type="password" placeholder="Repeat password" required>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;margin-top:6px">
+              <button class="btn ghost" id="to-login" type="button">Already have an account</button>
+            </div>
+
+            <div style="margin-top:12px">
+              <button class="btn" type="submit">Create account</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tabs and form toggle
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const toRegisterBtn = document.getElementById('to-register');
+    const toLoginBtn = document.getElementById('to-login');
+    const toggleLoginPw = document.getElementById('toggle-login-pw');
+
+    function showLogin(){
+      tabLogin.classList.add('active');
+      tabRegister.classList.remove('active');
+      loginForm.style.display='block';
+      registerForm.style.display='none';
+    }
+    function showRegister(){
+      tabRegister.classList.add('active');
+      tabLogin.classList.remove('active');
+      loginForm.style.display='none';
+      registerForm.style.display='block';
+    }
+
+    tabLogin.addEventListener('click', showLogin);
+    tabRegister.addEventListener('click', showRegister);
+    toRegisterBtn.addEventListener('click', showRegister);
+    toLoginBtn.addEventListener('click', showLogin);
+
+    toggleLoginPw.addEventListener('click', () => {
+      const pw = document.getElementById('login-password');
+      if(pw.type === 'password'){ pw.type='text'; toggleLoginPw.textContent='Hide'; }
+      else { pw.type='password'; toggleLoginPw.textContent='Show'; }
+    });
+
+    // Basic form handling — replace with real auth backend calls
+    loginForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = new FormData(loginForm);
+      const email = data.get('email');
+      console.log('Attempt login', email);
+      alert('Signed in (demo): ' + email);
+      window.location.href = "Homepage.html"; // Redirect to homepage after login (replace with actual dashboard in real app)
+    });
+
+    registerForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const p1 = document.getElementById('reg-password').value;
+      const p2 = document.getElementById('reg-password2').value;
+      if(p1 !== p2){ alert('Passwords do not match'); return; }
+      const data = new FormData(registerForm);
+      console.log('Register', Object.fromEntries(data.entries()));
+      alert('Account created (demo) — check console for details');
+      showLogin();
+      window.location.href = "Homepage.html";
+    });
+
+    // Prevent default for 'forgot' link in demo
+    document.getElementById('forgot').addEventListener('click', (e)=>{ e.preventDefault(); alert('Password recovery is not configured in this demo.'); });
+  </script>
+</body>
+</html>
